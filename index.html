@@ -2,91 +2,64 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta property="og:title" content="短期方向予測システム｜ライブ予想と全記録">
-<meta property="og:image" content="share.png">
-<title>短期方向予測システム｜ライブ予想と全記録</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サキヨミ運用ボード</title>
 <style>
-body { background:#0d1117; color:#e6edf3; font-family: system-ui, sans-serif; margin:0; padding:24px; }
-h1 { font-size:20px; } h2 { font-size:16px; margin-top:28px; color:#9ecbff; }
-table { border-collapse:collapse; width:100%; max-width:860px; }
-td, th { border-bottom:1px solid #30363d; padding:6px 8px; text-align:left; font-size:14px; }
-.up { color:#3fb950; font-weight:bold; } .down { color:#f85149; font-weight:bold; }
-.stay { color:#8b949e; } .win { color:#3fb950; } .lose { color:#f85149; }
-ul { font-size:13px; line-height:1.7; padding-left:18px; }
-.note { color:#8b949e; font-size:12px; margin-top:32px; line-height:1.7; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0d1117;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;font-size:12px;line-height:1.4}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:6px 10px 14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:5px 8px;background:#161b22;border:1px solid #30363d;margin-bottom:8px}
+.bar-l,.bar-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.title{font-weight:600;color:#f0f6fc;letter-spacing:.02em}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle;background:#8b949e}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #30363d;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;background:#0d1117}
+th,td{padding:3px 8px;border-bottom:1px solid #21262d;text-align:left;white-space:nowrap}
+th{background:#161b22;color:#8b949e;font-weight:600;font-size:11px;border-bottom:1px solid #30363d}
+tbody tr:hover{background:#161b22}
+tbody tr:last-child td{border-bottom:none}
+tr.grp td{background:#12171e;color:#8b949e;font-size:11px;padding:2px 8px;border-top:1px solid #30363d;border-bottom:1px solid #21262d}
+tr.grp:first-child td{border-top:none}
+tr.grp:hover{background:#12171e}
+tr.ret td{color:#6e7681;font-size:11px}
+tr.ret .pos,tr.ret .neg,tr.ret .warn,tr.ret .info{color:#6e7681}
+.r{text-align:right}
+.c{text-align:center}
+.pos{color:#3fb950}
+.neg{color:#f85149}
+.warn{color:#d29922}
+.info{color:#58a6ff}
+.mut{color:#8b949e}
+.dim{color:#6e7681}
+.indent{padding-left:18px;color:#b1bac4}
+.wrap-cell{white-space:normal;word-break:break-word;min-width:140px}
+.sect-bar{background:#161b22;color:#8b949e;font-size:11px;padding:3px 8px;border-bottom:1px solid #30363d;display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.grid2 .tw{margin-bottom:0}
+pre.pool{background:#0d1117;border:1px solid #30363d;padding:6px 8px;font-size:11px;line-height:1.45;color:#8b949e;overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin-bottom:8px}
+.foot{color:#6e7681;font-size:11px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}.wrap{padding:4px 6px 12px}}
 </style>
 </head>
 <body>
+<div class="wrap">
+  <div class="bar">
+    <div class="bar-l">
+      <span class="title">サキヨミ運用ボード</span>
+      <span class="mut"><span class="dot"></span>スナップショット（自動更新なし）</span>
+      <span class="mut mono">更新 2026-11-29 13:17 JST</span>
+    </div>
+    <div class="bar-r mono mut"><span>残高 <strong>¥171,900</strong></span><span>損益 <span class="neg">−¥24,100</span></span><span class="mut">53勝74敗 (保有0)</span></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>名前</th><th>状態</th><th>直近の予想・シグナル</th><th class="r">試行</th><th class="r">内訳</th><th class="r">勝率</th><th class="r">損益</th><th class="r">更新</th></tr></thead><tbody><tr class="grp"><td colspan="8">実行部（デモ）　<span class="mono dim">評価60s / 倍率1.95+ / 幅ゲートON</span></td></tr><tr><td>タッチ（計）</td><td><span class="pos">発注中</span></td><td class="mono"><span class="dim">-</span></td><td class="r mono">46</td><td class="r mono">22勝24敗</td><td class="r mono">47.8%</td><td class="r mono"><span class="neg">−¥2,000</span></td><td class="r mono mut">11-29 13:17</td></tr><tr><td class="indent mono">└ タッチ 30S</td><td><span class="pos">発注中</span></td><td class="mono mut">閾値0.04% / 幅除外0</td><td class="r mono">13</td><td class="r mono">4勝9敗</td><td class="r mono">30.8%</td><td class="r mono"><span class="neg">−¥5,000</span></td><td class="r mono dim">-</td></tr><tr><td class="indent mono">└ タッチ 1M</td><td><span class="pos">発注中</span></td><td class="mono mut">閾値0.028% / 幅除外2</td><td class="r mono">11</td><td class="r mono">4勝7敗</td><td class="r mono">36.4%</td><td class="r mono"><span class="neg">−¥3,000</span></td><td class="r mono dim">-</td></tr><tr><td class="indent mono">└ タッチ 3M</td><td><span class="pos">発注中</span></td><td class="mono mut">閾値0.052% / 幅除外2</td><td class="r mono">11</td><td class="r mono">6勝5敗</td><td class="r mono">54.5%</td><td class="r mono"><span class="pos">+¥1,000</span></td><td class="r mono dim">-</td></tr><tr><td class="indent mono">└ タッチ 5M</td><td><span class="pos">発注中</span></td><td class="mono mut">閾値0.065% / 幅除外2</td><td class="r mono">11</td><td class="r mono">8勝3敗</td><td class="r mono">72.7%</td><td class="r mono"><span class="pos">+¥5,000</span></td><td class="r mono dim">-</td></tr><tr><td>セル</td><td><span class="mut">発注OFF</span></td><td class="mono"><span class="dim">計算のみ</span></td><td class="r mono">75</td><td class="r mono">28勝47敗</td><td class="r mono">37.3%</td><td class="r mono"><span class="neg">−¥21,800</span></td><td class="r mono mut">11-29 13:17</td></tr><tr><td>局面逆張り</td><td><span class="mut">発注OFF</span></td><td class="mono"><span class="dim">計算のみ</span></td><td class="r mono">6</td><td class="r mono">3勝3敗</td><td class="r mono">50.0%</td><td class="r mono"><span class="neg">−¥300</span></td><td class="r mono mut">11-29 13:17</td></tr><tr class="grp"><td colspan="8">紙上レーン（稼働中 9）</td></tr><tr><td>BTC 15分（生読み）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="neg">DOWN</span> <span class="mut">@59,256.29</span></td><td class="r mono">501</td><td class="r mono">243勝 / 見送83</td><td class="r mono">48.5%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 13:12</td></tr><tr><td>BTC 15分（セル）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="warn">STAY</span> <span class="mut">@59,256.29</span></td><td class="r mono">12</td><td class="r mono">5勝 / 見送78</td><td class="r mono">41.7%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 13:12</td></tr><tr><td>ETH 15分（セル）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="warn">STAY</span> <span class="mut">@1,641.75</span></td><td class="r mono">10</td><td class="r mono">7勝 / 見送80</td><td class="r mono">70.0%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 13:12</td></tr><tr><td>SOL 15分（セル）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="pos">UP</span> <span class="mut">@70.27</span></td><td class="r mono">7</td><td class="r mono">3勝 / 見送82</td><td class="r mono">42.9%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 13:12</td></tr><tr><td>BTC 15分（局面逆張り）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="neg">DOWN</span> <span class="mut">@59,258.99</span></td><td class="r mono">56</td><td class="r mono">23勝 / 見送31</td><td class="r mono">41.1%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 13:12</td></tr><tr><td>BTC 5分（セル）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="warn">STAY</span> <span class="mut">@59,256.63</span></td><td class="r mono">40</td><td class="r mono">16勝 / 見送194</td><td class="r mono">40.0%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 13:17</td></tr><tr><td>BTC 5分（局面逆張り）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="neg">DOWN</span> <span class="mut">@59,256.63</span></td><td class="r mono">133</td><td class="r mono">73勝 / 見送99</td><td class="r mono">54.9%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 13:17</td></tr><tr><td>BTC 30分（生読み）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="neg">DOWN</span> <span class="mut">@59,242.17</span></td><td class="r mono">148</td><td class="r mono">72勝 / 見送22</td><td class="r mono">48.6%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 12:57</td></tr><tr><td>BTC 60分（生読み）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="neg">DOWN</span> <span class="mut">@59,244.77</span></td><td class="r mono">72</td><td class="r mono">28勝 / 見送13</td><td class="r mono">38.9%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 12:57</td></tr><tr class="grp"><td colspan="8">終了レーン（1）</td></tr><tr class="ret"><td>BTC 15分（適応）</td><td>終了</td><td class="wrap-cell">2026-11-29 終了（宣言001 殺し条件で廃止）</td><td class="r mono">111</td><td class="r mono">55勝 / 見送27</td><td class="r mono">49.5%</td><td class="r mono">-</td><td class="r mono">11-29 08:42</td></tr></tbody></table></div><div class="tw"><div class="sect-bar"><span>バリア幅</span><span class="mono">-</span></div><table><thead><tr><th>銘柄</th><th class="r mono">30S</th><th class="r mono">1M</th><th class="r mono">3M</th><th class="r mono">5M</th></tr></thead><tbody><tr><td class="mut">閾値</td><td class="r mono mut">0.0400%</td><td class="r mono mut">0.0280%</td><td class="r mono mut">0.0520%</td><td class="r mono mut">0.0650%</td></tr><tr><td colspan="5" class="dim">バリア幅データなし</td></tr></tbody></table></div><div class="grid2"><div class="tw"><div class="sect-bar"><span>直近の実行記録</span><span class="mono">16件</span></div><table><thead><tr><th>時刻</th><th>銘柄</th><th>期間</th><th>種別</th><th>内容</th></tr></thead><tbody><tr><td class="mono mut">11-29 13:07:39</td><td class="mono">XBTUSD</td><td class="mono mut">5M</td><td class="pos">勝ち</td><td class="wrap-cell">決済 +¥1,000（タッチ達成）</td></tr><tr><td class="mono mut">11-29 13:07:37</td><td class="mono">XBTUSD</td><td class="mono mut">3M</td><td class="neg">負け</td><td class="wrap-cell">決済 −¥1,000（未達）</td></tr><tr><td class="mono mut">11-29 13:07:37</td><td class="mono">XBTUSD</td><td class="mono mut">1M</td><td class="neg">負け</td><td class="wrap-cell">決済 −¥1,000（未達）</td></tr><tr><td class="mono mut">11-29 13:07:34</td><td class="mono">XBTUSD</td><td class="mono mut">30S</td><td class="neg">負け</td><td class="wrap-cell">決済 −¥1,000（未達）</td></tr><tr><td class="mono mut">11-29 13:07:00</td><td class="mono">ETHUSD</td><td class="mono mut">5M</td><td class="pos">勝ち</td><td class="wrap-cell">決済 +¥1,000（タッチ達成）</td></tr><tr><td class="mono mut">11-29 13:06:58</td><td class="mono">ETHUSD</td><td class="mono mut">3M</td><td class="neg">負け</td><td class="wrap-cell">決済 −¥1,000（未達）</td></tr><tr><td class="mono mut">11-29 13:06:56</td><td class="mono">ETHUSD</td><td class="mono mut">1M</td><td class="neg">負け</td><td class="wrap-cell">決済 −¥1,000（未達）</td></tr><tr><td class="mono mut">11-29 13:06:55</td><td class="mono">ETHUSD</td><td class="mono mut">30S</td><td class="neg">負け</td><td class="wrap-cell">決済 −¥1,000（未達）</td></tr><tr><td class="mono mut">11-29 13:06:21</td><td class="mono">XBTUSD</td><td class="mono mut">-</td><td class="mut">見送り</td><td class="wrap-cell">セル継続中のため見送り</td></tr><tr><td class="mono mut">11-29 13:05:26</td><td class="mono">ETHUSD</td><td class="mono mut">-</td><td class="mut">見送り</td><td class="wrap-cell">セル継続中のため見送り</td></tr><tr><td class="mono mut">11-29 13:05:26</td><td class="mono">XBTUSD</td><td class="mono mut">-</td><td class="mut">見送り</td><td class="wrap-cell">セル継続中のため見送り</td></tr><tr><td class="mono mut">11-29 13:02:08</td><td class="mono">XBTUSD</td><td class="mono mut">5M</td><td class="info">発注</td><td class="wrap-cell">発注 TOUCH HIGH ¥1,000 約定 59253</td></tr><tr><td class="mono mut">11-29 13:02:07</td><td class="mono">XBTUSD</td><td class="mono mut">3M</td><td class="info">発注</td><td class="wrap-cell">発注 TOUCH HIGH ¥1,000 約定 59252</td></tr><tr><td class="mono mut">11-29 13:02:05</td><td class="mono">XBTUSD</td><td class="mono mut">1M</td><td class="info">発注</td><td class="wrap-cell">発注 TOUCH HIGH ¥1,000 約定 59242</td></tr><tr><td class="mono mut">11-29 13:02:03</td><td class="mono">XBTUSD</td><td class="mono mut">30S</td><td class="info">発注</td><td class="wrap-cell">発注 TOUCH HIGH ¥1,000 約定 59239</td></tr><tr><td class="mono mut">11-29 13:02:01</td><td class="mono">XBTUSD</td><td class="mono mut">-</td><td class="dim">幅更新</td><td class="wrap-cell">発火計測 30秒 0.0186%（可）／1分 0.0236%（可）／3分 0.0388%（可）／5分 0.0439%（可）</td></tr></tbody></table></div><div class="tw"><div class="sect-bar"><span>直近の予想結果</span><span class="mono">12件</span></div><table><thead><tr><th>時刻</th><th>レーン</th><th>予想</th><th class="r">価格</th><th>結果</th><th>判定</th></tr></thead><tbody><tr><td class="mono mut">11-29 13:07:25</td><td>BTC 5分（局面逆張り）</td><td class="mono"><span class="neg">DOWN</span></td><td class="r mono">59,266.81</td><td class="mono"><span class="neg">DOWN</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 13:02:38</td><td>BTC 5分（局面逆張り）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,239.93</td><td class="mono"><span class="pos">UP</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 13:02:36</td><td>BTC 5分（セル）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,239.93</td><td class="mono"><span class="pos">UP</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 12:57:30</td><td>BTC 5分（局面逆張り）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,238.63</td><td class="mono"><span class="pos">UP</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 12:57:26</td><td>BTC 15分（局面逆張り）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,238.63</td><td class="mono"><span class="pos">UP</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 12:57:21</td><td>BTC 15分（生読み）</td><td class="mono"><span class="neg">DOWN</span></td><td class="r mono">59,238.63</td><td class="mono"><span class="pos">UP</span></td><td><span class="neg">外れ</span></td></tr><tr><td class="mono mut">11-29 12:52:42</td><td>BTC 5分（局面逆張り）</td><td class="mono"><span class="neg">DOWN</span></td><td class="r mono">59,241.13</td><td class="mono"><span class="neg">DOWN</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 12:47:28</td><td>BTC 5分（局面逆張り）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,234.42</td><td class="mono"><span class="pos">UP</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 12:47:26</td><td>BTC 5分（セル）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,234.42</td><td class="mono"><span class="pos">UP</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 12:42:37</td><td>BTC 5分（局面逆張り）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,206.20</td><td class="mono"><span class="pos">UP</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 12:42:33</td><td>BTC 15分（局面逆張り）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,206.20</td><td class="mono"><span class="pos">UP</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 12:42:28</td><td>BTC 15分（生読み）</td><td class="mono"><span class="neg">DOWN</span></td><td class="r mono">59,206.20</td><td class="mono"><span class="pos">UP</span></td><td><span class="neg">外れ</span></td></tr></tbody></table></div></div><pre class="pool mono"># 共通プール（宣言003）
 
-<h1>短期方向予測システム — ライブ予想</h1>
-<p>更新: 2026-11-29 13:12 JST ／ 予想は各スパンの開始前に記録され、全件がそのまま公開されます（選別なし）。</p>
-<h2>自動売買の様子（theoption お試しAPI・デモ資金で実行中）</h2>
-<p>残高 ¥171,900 ／ 発注 127件 ／ 決済 127件（53勝 74敗）／ 損益 ¥-24,100.0 ／ 保有中 0件</p>
-<p>タッチ期間別　30秒： 13件 4勝 9敗 ／ 損益 ¥-5,000.0　・　1分： 11件 4勝 7敗 ／ 損益 ¥-3,000.0　・　3分： 11件 6勝 5敗 ／ 損益 ¥1,000.0　・　5分： 11件 8勝 3敗 ／ 損益 ¥5,000.0</p>
-<table>
-<tr><th>時刻</th><th>銘柄</th><th>動き</th></tr>
-<tr><td>11/29 13:07</td><td>XBTUSD</td><td>決済 +¥1,000（タッチ達成）</td></tr>
-<tr><td>11/29 13:07</td><td>XBTUSD</td><td>決済 −¥1,000（未達）</td></tr>
-<tr><td>11/29 13:07</td><td>XBTUSD</td><td>決済 −¥1,000（未達）</td></tr>
-<tr><td>11/29 13:07</td><td>XBTUSD</td><td>決済 −¥1,000（未達）</td></tr>
-<tr><td>11/29 13:07</td><td>ETHUSD</td><td>決済 +¥1,000（タッチ達成）</td></tr>
-<tr><td>11/29 13:06</td><td>ETHUSD</td><td>決済 −¥1,000（未達）</td></tr>
-<tr><td>11/29 13:06</td><td>ETHUSD</td><td>決済 −¥1,000（未達）</td></tr>
-<tr><td>11/29 13:06</td><td>ETHUSD</td><td>決済 −¥1,000（未達）</td></tr>
-<tr><td>11/29 13:06</td><td>XBTUSD</td><td>セル継続中のため見送り</td></tr>
-<tr><td>11/29 13:05</td><td>ETHUSD</td><td>セル継続中のため見送り</td></tr>
-<tr><td>11/29 13:05</td><td>XBTUSD</td><td>セル継続中のため見送り</td></tr>
-<tr><td>11/29 13:02</td><td>XBTUSD</td><td>発注 TOUCH HIGH ¥1,000 約定 59253</td></tr>
-</table>
-
-<h2>現在の予想（進行中）</h2>
-<table>
-<tr><th>レーン</th><th>スパン</th><th>予想</th><th>開始価格</th></tr>
-<tr><td>BTC 15分（生読み）</td><td>11/29 13:30 開始</td><td><span class="down">▼ DOWN</span></td><td>59,256</td></tr>
-<tr><td>BTC セル</td><td>11/29 13:30 開始</td><td><span class="stay">STAY</span></td><td>59,256</td></tr>
-<tr><td>ETH セル</td><td>11/29 13:30 開始</td><td><span class="stay">STAY</span></td><td>1,642</td></tr>
-<tr><td>SOL セル</td><td>11/29 13:30 開始</td><td><span class="up">▲ UP</span></td><td>70.27</td></tr>
-<tr><td>BTC 局面逆張り</td><td>11/29 13:30 開始</td><td><span class="down">▼ DOWN</span></td><td>59,259</td></tr>
-<tr><td>BTC 30分（生読み）</td><td>11/29 13:30 開始</td><td><span class="down">▼ DOWN</span></td><td>59,242</td></tr>
-<tr><td>BTC 60分（生読み）</td><td>11/29 14:00 開始</td><td><span class="down">▼ DOWN</span></td><td>59,245</td></tr>
-</table>
-
-<h2>共通プール（セル3銘柄）</h2>
-<ul><li>btc15c: ベット 12 件（未採点 0）的中 5 件 41.7%／STAY 78 件</li><li>eth15c: ベット 10 件（未採点 0）的中 7 件 70.0%／STAY 80 件</li><li>sol15c: ベット 7 件（未採点 1）的中 3 件 42.9%／STAY 82 件</li><li>**プール合算: ベット 29 件 的中 15 件 51.7%／損益 +100（フラット100・1:1仮定）／STAY 合計 240 件**</li><li>確認時点: プール採点済み100件（現在 29 件）。殺し条件: 確認時点でプールUP率が53%を下回れば廃止（事前登録の条件どおり執行）。</li></ul>
-
-<h2>レーン別成績（全期間）</h2>
-<ul><li>btc15: 採点済み500件 的中48.6% / UP読み 245件 46.1% / DOWN読み 255件 51.0% / モメンタム一致 416件 48.3% / 逆行 84件 50.0% / モメンタム基準 48.6% / STAY 83件</li><li>btc15c: 採点済み12件 的中41.7% / UP読み 12件 41.7% / DOWN読み 0件 - / モメンタム一致 4件 25.0% / 逆行 8件 50.0% / モメンタム基準 41.7% / STAY 78件</li><li>eth15c: 採点済み10件 的中70.0% / UP読み 10件 70.0% / DOWN読み 0件 - / モメンタム一致 1件 0.0% / 逆行 9件 77.8% / モメンタム基準 20.0% / STAY 80件</li><li>sol15c: 採点済み7件 的中42.9% / UP読み 7件 42.9% / DOWN読み 0件 - / モメンタム一致 2件 50.0% / 逆行 5件 40.0% / モメンタム基準 57.1% / STAY 82件</li><li>btc15r: 採点済み55件 的中40.0% / UP読み 27件 40.7% / DOWN読み 28件 39.3% / モメンタム一致 9件 33.3% / 逆行 46件 41.3% / モメンタム基準 54.5% / STAY 31件</li><li>btc5c: 採点済み40件 的中40.0% / UP読み 40件 40.0% / DOWN読み 0件 - / モメンタム一致 12件 33.3% / 逆行 28件 42.9% / モメンタム基準 50.0% / STAY 193件</li><li>btc5r: 採点済み132件 的中54.5% / UP読み 69件 53.6% / DOWN読み 63件 55.6% / モメンタム一致 13件 38.5% / 逆行 119件 56.3% / モメンタム基準 43.2% / STAY 99件</li><li>btc30: 採点済み148件 的中48.6% / UP読み 62件 50.0% / DOWN読み 86件 47.7% / モメンタム一致 118件 51.7% / 逆行 30件 36.7% / モメンタム基準 54.1% / STAY 22件</li><li>btc60: 採点済み72件 的中38.9% / UP読み 33件 39.4% / DOWN読み 39件 38.5% / モメンタム一致 58件 36.2% / 逆行 14件 50.0% / モメンタム基準 38.9% / STAY 13件</li><li>影の読み btc15: 89件 的中49.4%</li><li>影の読み btc30: 22件 的中54.5%</li><li>影の読み btc60: 13件 的中76.9%</li></ul>
-
-<h2>終了したレーン</h2>
-<ul><li>btc15x: 採点済み111件 的中49.5% / UP読み 0件 - / DOWN読み 111件 49.5% / モメンタム一致 63件 49.2% / 逆行 48件 50.0% / モメンタム基準 49.5% / STAY 27件（2026-11-29 終了（宣言001 殺し条件で廃止））</li></ul>
-
-<h2>直近の結果</h2>
-<table>
-<tr><th>スパン</th><th>レーン</th><th>予想</th><th>価格</th><th>結果</th></tr>
-<tr><td>11/29 12:45</td><td>BTC 15分（生読み）</td><td><span class="down">▼ DOWN</span></td><td>59,206 → 59,239</td><td><span class="lose">外れ</span></td></tr>
-<tr><td>11/29 12:45</td><td>BTC セル</td><td><span class="stay">STAY</span></td><td>59,206 → 59,239</td><td>-</td></tr>
-<tr><td>11/29 12:45</td><td>ETH セル</td><td><span class="stay">STAY</span></td><td>1,641 → 1,642</td><td>-</td></tr>
-<tr><td>11/29 12:45</td><td>SOL セル</td><td><span class="stay">STAY</span></td><td>70.31 → 70.30</td><td>-</td></tr>
-<tr><td>11/29 12:45</td><td>BTC 局面逆張り</td><td><span class="up">▲ UP</span></td><td>59,206 → 59,239</td><td><span class="win">的中</span></td></tr>
-<tr><td>11/29 12:30</td><td>BTC 15分（生読み）</td><td><span class="up">▲ UP</span></td><td>59,285 → 59,206</td><td><span class="lose">外れ</span></td></tr>
-<tr><td>11/29 12:30</td><td>BTC セル</td><td><span class="stay">STAY</span></td><td>59,285 → 59,206</td><td>-</td></tr>
-<tr><td>11/29 12:30</td><td>ETH セル</td><td><span class="stay">STAY</span></td><td>1,643 → 1,641</td><td>-</td></tr>
-<tr><td>11/29 12:30</td><td>SOL セル</td><td><span class="stay">STAY</span></td><td>70.44 → 70.31</td><td>-</td></tr>
-<tr><td>11/29 12:30</td><td>BTC 局面逆張り</td><td><span class="up">▲ UP</span></td><td>59,285 → 59,206</td><td><span class="lose">外れ</span></td></tr>
-<tr><td>11/29 12:30</td><td>BTC 30分（生読み）</td><td><span class="up">▲ UP</span></td><td>59,285 → 59,239</td><td><span class="lose">外れ</span></td></tr>
-<tr><td>11/29 12:15</td><td>BTC 15分（生読み）</td><td><span class="stay">STAY</span></td><td>59,351 → 59,285</td><td>-</td></tr>
-<tr><td>11/29 12:15</td><td>BTC セル</td><td><span class="stay">STAY</span></td><td>59,351 → 59,285</td><td>-</td></tr>
-<tr><td>11/29 12:15</td><td>ETH セル</td><td><span class="stay">STAY</span></td><td>1,646 → 1,643</td><td>-</td></tr>
-<tr><td>11/29 12:15</td><td>SOL セル</td><td><span class="stay">STAY</span></td><td>70.61 → 70.44</td><td>-</td></tr>
-<tr><td>11/29 12:15</td><td>BTC 局面逆張り</td><td><span class="up">▲ UP</span></td><td>59,351 → 59,285</td><td><span class="lose">外れ</span></td></tr>
-<tr><td>11/29 12:00</td><td>BTC 15分（生読み）</td><td><span class="up">▲ UP</span></td><td>59,291 → 59,351</td><td><span class="win">的中</span></td></tr>
-<tr><td>11/29 12:00</td><td>BTC セル</td><td><span class="stay">STAY</span></td><td>59,291 → 59,351</td><td>-</td></tr>
-<tr><td>11/29 12:00</td><td>ETH セル</td><td><span class="stay">STAY</span></td><td>1,644 → 1,646</td><td>-</td></tr>
-<tr><td>11/29 12:00</td><td>SOL セル</td><td><span class="stay">STAY</span></td><td>70.42 → 70.61</td><td>-</td></tr>
-</table>
-
-<p class="note">このサイトは実験中の予測システムの全記録です。投資助言ではありません。<br>
-生成: site_gen.py（ログCSVから自動生成）</p>
+- btc15c: ベット 12 件（未採点 0）的中 5 件 41.7%／STAY 78 件
+- eth15c: ベット 10 件（未採点 0）的中 7 件 70.0%／STAY 80 件
+- sol15c: ベット 7 件（未採点 1）的中 3 件 42.9%／STAY 82 件
+- **プール合算: ベット 29 件 的中 15 件 51.7%／損益 +100（フラット100・1:1仮定）／STAY 合計 240 件**
+- 確認時点: プール採点済み100件（現在 29 件）。殺し条件: 確認時点でプールUP率が53%を下回れば廃止（事前登録の条件どおり執行）。</pre>
+  <div class="foot">theoption デモ口座での運用記録です。投資助言ではありません。</div>
+</div>
 </body>
 </html>
