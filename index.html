@@ -38,45 +38,45 @@ pre { white-space:pre-wrap; font-size:13px; color:#c9d1d9; }
 
 <h1>タッチ自動売買 公開運用記録｜theoption デモ検証<span class="mode">SNAPSHOT（静的版）</span></h1>
 <p class="lead">theoption デモ口座（お試しAPI）で常時稼働中のタッチ自動売買の運用記録です。BTC・ETH の「売り尽くしセル」信号の立ち上がりで TOUCH HIGH（30秒〜5分）を並行発注し、バリア幅ゲートで不利な条件を見送りながら「デモで勝てること」を検証しています。</p>
-<p class="small">静的スナップショット ／ 生成時刻: 2026-11-29 12:57 JST（ライブ版は同じ記録を SSE で配信しています）</p>
+<p class="small">静的スナップショット ／ 生成時刻: 2026-11-29 13:02 JST（ライブ版は同じ記録を SSE で配信しています）</p>
 <h2>タッチ運用の成績</h2>
-<div class="kpis"><div class="kpi"><div class="l">タッチ損益</div><div class="v pos">+¥2,000</div></div><div class="kpi"><div class="l">タッチ勝敗・勝率</div><div class="v">20勝 18敗</div><div class="s">勝率 52.6% ／ 計 38件</div></div><div class="kpi"><div class="l">保有中</div><div class="v">0件</div></div><div class="kpi"><div class="l">デモ口座残高</div><div class="v">¥175,900</div><div class="s">※停止済み規則の履歴を含む</div></div></div>
+<div class="kpis"><div class="kpi"><div class="l">タッチ損益</div><div class="v pos">+¥2,000</div></div><div class="kpi"><div class="l">タッチ勝敗・勝率</div><div class="v">20勝 18敗</div><div class="s">勝率 52.6% ／ 計 46件</div></div><div class="kpi"><div class="l">保有中</div><div class="v">8件</div></div><div class="kpi"><div class="l">デモ口座残高</div><div class="v">¥171,900</div><div class="s">※停止済み規則の履歴を含む</div></div></div>
 <table>
 <tr><th>期間</th><th>発注数</th><th>勝敗</th><th>勝率</th><th>損益</th><th>幅ゲート上限</th><th>幅スキップ数</th></tr>
-<tr><td>30秒</td><td>11件</td><td>4勝 7敗</td><td>36.4%</td><td>−¥3,000</td><td>0.04%</td><td>0件</td></tr>
-<tr><td>1分</td><td>9件</td><td>4勝 5敗</td><td>44.4%</td><td>−¥1,000</td><td>0.028%</td><td>2件</td></tr>
-<tr><td>3分</td><td>9件</td><td>6勝 3敗</td><td>66.7%</td><td>+¥3,000</td><td>0.052%</td><td>2件</td></tr>
-<tr><td>5分</td><td>9件</td><td>6勝 3敗</td><td>66.7%</td><td>+¥3,000</td><td>0.065%</td><td>2件</td></tr>
+<tr><td>30秒</td><td>13件</td><td>4勝 7敗</td><td>36.4%</td><td>−¥3,000</td><td>0.04%</td><td>0件</td></tr>
+<tr><td>1分</td><td>11件</td><td>4勝 5敗</td><td>44.4%</td><td>−¥1,000</td><td>0.028%</td><td>2件</td></tr>
+<tr><td>3分</td><td>11件</td><td>6勝 3敗</td><td>66.7%</td><td>+¥3,000</td><td>0.052%</td><td>2件</td></tr>
+<tr><td>5分</td><td>11件</td><td>6勝 3敗</td><td>66.7%</td><td>+¥3,000</td><td>0.065%</td><td>2件</td></tr>
 </table>
 <p class="small">1発注あたり ¥1,000・ペイアウト 2.0（発注ゲート下限 1.95）／対象：BTC・ETH 合算</p>
 <h2>いまの監視状態とバリア幅ゲート</h2>
 <span class="chip">対象：BTC（XBTUSD）・ETH（ETHUSD）</span><span class="chip">トリガー：売り尽くしセル（60秒評価／クールダウン300秒）</span><span class="chip">発注：TOUCH HIGH 30秒・1分・3分・5分 並行（¥1,000×4）</span><span class="chip">幅ゲート：ON</span>
-<div class="sig" style="margin-top:10px"><div class="card">BTC（XBTUSD）：<b>待機中</b><br><span class="small">直近評価 11/29 12:57</span></div><div class="card">ETH（ETHUSD）：<b>待機中</b><br><span class="small">直近評価 11/29 12:57</span></div></div>
-<h3 style="font-size:14px;color:#9ecbff">実測バリア幅（スナップショット取得時点） <span class="small">計測時刻：11/29 12:57:43</span></h3>
+<div class="sig" style="margin-top:10px"><div class="card">BTC（XBTUSD）：<b>発火中（信号継続中）</b><br><span class="small">直近評価 11/29 13:02</span></div><div class="card">ETH（ETHUSD）：<b>発火中（信号継続中）</b><br><span class="small">直近評価 11/29 13:02</span></div></div>
+<h3 style="font-size:14px;color:#9ecbff">実測バリア幅（スナップショット取得時点） <span class="small">計測時刻：11/29 13:02:52</span></h3>
 <table>
 <tr><th>銘柄</th><th>30秒（上限 0.04%）</th><th>1分（上限 0.028%）</th><th>3分（上限 0.052%）</th><th>5分（上限 0.065%）</th></tr>
-<tr><td>BTC（XBTUSD）</td><td>0.02% <span class="badge b-pass">通過圏</span><br><span class="small">価格 59239.0 / バリア 59251.0</span></td><td>0.025% <span class="badge b-pass">通過圏</span><br><span class="small">価格 59239.0 / バリア 59254.0</span></td><td>0.041% <span class="badge b-pass">通過圏</span><br><span class="small">価格 59239.0 / バリア 59263.0</span></td><td>0.046% <span class="badge b-pass">通過圏</span><br><span class="small">価格 59239.0 / バリア 59266.0</span></td></tr>
-<tr><td>ETH（ETHUSD）</td><td>0.024% <span class="badge b-pass">通過圏</span><br><span class="small">価格 1643.3 / バリア 1643.7</span></td><td>0.024% <span class="badge b-pass">通過圏</span><br><span class="small">価格 1643.3 / バリア 1643.7</span></td><td>0.049% <span class="badge b-pass">通過圏</span><br><span class="small">価格 1643.3 / バリア 1644.1</span></td><td>0.061% <span class="badge b-pass">通過圏</span><br><span class="small">価格 1643.3 / バリア 1644.3</span></td></tr>
+<tr><td>BTC（XBTUSD）</td><td>0.022% <span class="badge b-pass">通過圏</span><br><span class="small">価格 59216.0 / バリア 59229.0</span></td><td>0.027% <span class="badge b-pass">通過圏</span><br><span class="small">価格 59215.0 / バリア 59231.0</span></td><td>0.044% <span class="badge b-pass">通過圏</span><br><span class="small">価格 59215.0 / バリア 59241.0</span></td><td>0.049% <span class="badge b-pass">通過圏</span><br><span class="small">価格 59215.0 / バリア 59244.0</span></td></tr>
+<tr><td>ETH（ETHUSD）</td><td>0.024% <span class="badge b-pass">通過圏</span><br><span class="small">価格 1642.8 / バリア 1643.2</span></td><td>0.024% <span class="badge b-pass">通過圏</span><br><span class="small">価格 1642.8 / バリア 1643.2</span></td><td>0.03% <span class="badge b-pass">通過圏</span><br><span class="small">価格 1642.8 / バリア 1643.3</span></td><td>0.036% <span class="badge b-pass">通過圏</span><br><span class="small">価格 1642.8 / バリア 1643.4</span></td></tr>
 </table>
 <h2>直近の発火・発注・スキップ記録</h2>
 <table>
 <tr><th>時刻</th><th>銘柄</th><th>種別</th><th>期間</th><th>内容</th></tr>
+<tr><td>11/29 13:02</td><td>ETH（ETHUSD）</td><td><span class="badge b-tskip">継続スキップ</span></td><td>-</td><td>セル継続中のため見送り</td></tr>
+<tr><td>11/29 13:02</td><td>BTC（XBTUSD）</td><td><span class="badge b-order">発注</span></td><td>5分</td><td>発注 TOUCH HIGH ¥1,000 約定 59253</td></tr>
+<tr><td>11/29 13:02</td><td>BTC（XBTUSD）</td><td><span class="badge b-order">発注</span></td><td>3分</td><td>発注 TOUCH HIGH ¥1,000 約定 59252</td></tr>
+<tr><td>11/29 13:02</td><td>BTC（XBTUSD）</td><td><span class="badge b-order">発注</span></td><td>1分</td><td>発注 TOUCH HIGH ¥1,000 約定 59242</td></tr>
+<tr><td>11/29 13:02</td><td>BTC（XBTUSD）</td><td><span class="badge b-order">発注</span></td><td>30秒</td><td>発注 TOUCH HIGH ¥1,000 約定 59239</td></tr>
+<tr><td>11/29 13:02</td><td>BTC（XBTUSD）</td><td><span class="badge b-widths">発火計測</span></td><td>-</td><td>発火計測 30秒 0.0186%（可）／1分 0.0236%（可）／3分 0.0388%（可）／5分 0.0439%（可）</td></tr>
+<tr><td>11/29 13:01</td><td>ETH（ETHUSD）</td><td><span class="badge b-order">発注</span></td><td>5分</td><td>発注 TOUCH HIGH ¥1,000 約定 1643.4</td></tr>
+<tr><td>11/29 13:01</td><td>ETH（ETHUSD）</td><td><span class="badge b-order">発注</span></td><td>3分</td><td>発注 TOUCH HIGH ¥1,000 約定 1643.2</td></tr>
+<tr><td>11/29 13:01</td><td>ETH（ETHUSD）</td><td><span class="badge b-order">発注</span></td><td>1分</td><td>発注 TOUCH HIGH ¥1,000 約定 1643.0</td></tr>
+<tr><td>11/29 13:01</td><td>ETH（ETHUSD）</td><td><span class="badge b-order">発注</span></td><td>30秒</td><td>発注 TOUCH HIGH ¥1,000 約定 1643.0</td></tr>
+<tr><td>11/29 13:01</td><td>ETH（ETHUSD）</td><td><span class="badge b-widths">発火計測</span></td><td>-</td><td>発火計測 30秒 0.0244%（可）／1分 0.0244%（可）／3分 0.0365%（可）／5分 0.0487%（可）</td></tr>
 <tr><td>11/29 12:51</td><td>ETH（ETHUSD）</td><td><span class="badge b-loss">負け</span></td><td>30秒</td><td>決済 −¥1,000（未達）</td></tr>
 <tr><td>11/29 12:51</td><td>BTC（XBTUSD）</td><td><span class="badge b-win">勝ち</span></td><td>5分</td><td>決済 +¥1,000（タッチ達成）</td></tr>
 <tr><td>11/29 12:51</td><td>BTC（XBTUSD）</td><td><span class="badge b-win">勝ち</span></td><td>3分</td><td>決済 +¥1,000（タッチ達成）</td></tr>
 <tr><td>11/29 12:51</td><td>BTC（XBTUSD）</td><td><span class="badge b-loss">負け</span></td><td>1分</td><td>決済 −¥1,000（未達）</td></tr>
 <tr><td>11/29 12:51</td><td>BTC（XBTUSD）</td><td><span class="badge b-loss">負け</span></td><td>30秒</td><td>決済 −¥1,000（未達）</td></tr>
-<tr><td>11/29 12:51</td><td>BTC（XBTUSD）</td><td><span class="badge b-tskip">継続スキップ</span></td><td>-</td><td>セル継続中のため見送り</td></tr>
-<tr><td>11/29 12:50</td><td>ETH（ETHUSD）</td><td><span class="badge b-tskip">継続スキップ</span></td><td>-</td><td>セル継続中のため見送り</td></tr>
-<tr><td>11/29 12:50</td><td>BTC（XBTUSD）</td><td><span class="badge b-tskip">継続スキップ</span></td><td>-</td><td>セル継続中のため見送り</td></tr>
-<tr><td>11/29 12:46</td><td>ETH（ETHUSD）</td><td><span class="badge b-wskip">幅スキップ</span></td><td>5分</td><td>実測幅 0.067% ＞ 上限 0.065% のため見送り</td></tr>
-<tr><td>11/29 12:46</td><td>ETH（ETHUSD）</td><td><span class="badge b-wskip">幅スキップ</span></td><td>3分</td><td>実測幅 0.0548% ＞ 上限 0.052% のため見送り</td></tr>
-<tr><td>11/29 12:46</td><td>ETH（ETHUSD）</td><td><span class="badge b-wskip">幅スキップ</span></td><td>1分</td><td>実測幅 0.0304% ＞ 上限 0.028% のため見送り</td></tr>
-<tr><td>11/29 12:46</td><td>ETH（ETHUSD）</td><td><span class="badge b-order">発注</span></td><td>30秒</td><td>発注 TOUCH HIGH ¥1,000 約定 1643.3</td></tr>
-<tr><td>11/29 12:46</td><td>ETH（ETHUSD）</td><td><span class="badge b-widths">発火計測</span></td><td>-</td><td>発火計測 30秒 0.0243%（可）／1分 0.0304%（超）／3分 0.0548%（超）／5分 0.067%（超）</td></tr>
-<tr><td>11/29 12:46</td><td>BTC（XBTUSD）</td><td><span class="badge b-order">発注</span></td><td>5分</td><td>発注 TOUCH HIGH ¥1,000 約定 59214</td></tr>
-<tr><td>11/29 12:46</td><td>BTC（XBTUSD）</td><td><span class="badge b-order">発注</span></td><td>3分</td><td>発注 TOUCH HIGH ¥1,000 約定 59213</td></tr>
-<tr><td>11/29 12:46</td><td>BTC（XBTUSD）</td><td><span class="badge b-order">発注</span></td><td>1分</td><td>発注 TOUCH HIGH ¥1,000 約定 59209</td></tr>
 </table>
 <div class="divider"><b>ここから下は対照データ・過去記録です（いずれも発注OFF）</b><br><span class="small">タッチ運用の信号発生源となるセル計算や、検証の比較対象・停止済み規則の履歴を透明性のため公開しています。</span></div>
 <h2>対照データ・停止済み規則の記録（発注OFF）</h2>
@@ -85,18 +85,18 @@ pre { white-space:pre-wrap; font-size:13px; color:#c9d1d9; }
 <tr><td>ハイロー（売り尽くしセル）</td><td>発注停止</td><td>75件</td><td>28勝 47敗</td><td>−¥21,800</td></tr>
 <tr><td>局面逆張り</td><td>発注停止</td><td>6件</td><td>3勝 3敗</td><td>−¥300</td></tr>
 </table>
-<p class="small">デモ口座残高（¥175,900）には上記の確定損益が含まれています。</p>
+<p class="small">デモ口座残高（¥171,900）には上記の確定損益が含まれています。</p>
 <table>
 <tr><th>レーン</th><th>役割</th><th>採点済み</th><th>的中率</th><th>STAY</th><th>最新コール</th></tr>
 <tr><td>BTC 15分（セル）</td><td>信号源</td><td>12</td><td>41.7%</td><td>77</td><td>11/29 12:57 STAY（判定待ち）</td></tr>
 <tr><td>ETH 15分（セル）</td><td>信号源</td><td>10</td><td>70.0%</td><td>79</td><td>11/29 12:57 STAY（判定待ち）</td></tr>
 <tr><td>SOL 15分（セル）</td><td>対照</td><td>7</td><td>42.9%</td><td>82</td><td>11/29 12:57 STAY（判定待ち）</td></tr>
-<tr><td>BTC 15分（局面逆張り）</td><td>対照</td><td>54</td><td>38.9%</td><td>31</td><td>11/29 12:57 UP（判定待ち）</td></tr>
-<tr><td>BTC 5分（セル）</td><td>対照</td><td>39</td><td>38.5%</td><td>191</td><td>11/29 12:57 STAY（判定待ち）</td></tr>
-<tr><td>BTC 5分（局面逆張り）</td><td>対照</td><td>129</td><td>53.5%</td><td>99</td><td>11/29 12:57 UP（判定待ち）</td></tr>
-<tr><td>BTC 15分（生読み）</td><td>対照</td><td>499</td><td>48.7%</td><td>83</td><td>11/29 12:57 DOWN（判定待ち）</td></tr>
-<tr><td>BTC 30分（生読み）</td><td>対照</td><td>147</td><td>49.0%</td><td>22</td><td>11/29 12:57 DOWN（判定待ち）</td></tr>
-<tr><td>BTC 60分（生読み）</td><td>対照</td><td>71</td><td>39.4%</td><td>13</td><td>11/29 12:57 DOWN（判定待ち）</td></tr>
+<tr><td>BTC 15分（局面逆張り）</td><td>対照</td><td>55</td><td>40.0%</td><td>31</td><td>11/29 12:57 UP（判定待ち）</td></tr>
+<tr><td>BTC 5分（セル）</td><td>対照</td><td>39</td><td>38.5%</td><td>191</td><td>11/29 13:02 UP（判定待ち）</td></tr>
+<tr><td>BTC 5分（局面逆張り）</td><td>対照</td><td>130</td><td>53.8%</td><td>99</td><td>11/29 13:02 UP（判定待ち）</td></tr>
+<tr><td>BTC 15分（生読み）</td><td>対照</td><td>500</td><td>48.6%</td><td>83</td><td>11/29 12:57 DOWN（判定待ち）</td></tr>
+<tr><td>BTC 30分（生読み）</td><td>対照</td><td>148</td><td>48.6%</td><td>22</td><td>11/29 12:57 DOWN（判定待ち）</td></tr>
+<tr><td>BTC 60分（生読み）</td><td>対照</td><td>72</td><td>38.9%</td><td>13</td><td>11/29 12:57 DOWN（判定待ち）</td></tr>
 </table>
 <details><summary>終了したレーン（1本）</summary><table>
 <tr><th>レーン</th><th>採点済み</th><th>的中率</th><th>STAY</th><th>備考</th></tr>
