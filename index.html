@@ -2,64 +2,783 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>サキヨミ運用ボード</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>運用ボード</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{background:#0d1117;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;font-size:12px;line-height:1.4}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-variant-numeric:tabular-nums}
-.wrap{max-width:1280px;margin:0 auto;padding:6px 10px 14px}
-.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;padding:5px 8px;background:#161b22;border:1px solid #30363d;margin-bottom:8px}
-.bar-l,.bar-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
-.title{font-weight:600;color:#f0f6fc;letter-spacing:.02em}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle;background:#8b949e}
-.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #30363d;margin-bottom:8px}
-table{width:100%;border-collapse:collapse;background:#0d1117}
-th,td{padding:3px 8px;border-bottom:1px solid #21262d;text-align:left;white-space:nowrap}
-th{background:#161b22;color:#8b949e;font-weight:600;font-size:11px;border-bottom:1px solid #30363d}
-tbody tr:hover{background:#161b22}
-tbody tr:last-child td{border-bottom:none}
-tr.grp td{background:#12171e;color:#8b949e;font-size:11px;padding:2px 8px;border-top:1px solid #30363d;border-bottom:1px solid #21262d}
-tr.grp:first-child td{border-top:none}
-tr.grp:hover{background:#12171e}
-tr.ret td{color:#6e7681;font-size:11px}
-tr.ret .pos,tr.ret .neg,tr.ret .warn,tr.ret .info{color:#6e7681}
-.r{text-align:right}
-.c{text-align:center}
-.pos{color:#3fb950}
-.neg{color:#f85149}
-.warn{color:#d29922}
-.info{color:#58a6ff}
-.mut{color:#8b949e}
-.dim{color:#6e7681}
-.indent{padding-left:18px;color:#b1bac4}
-.wrap-cell{white-space:normal;word-break:break-word;min-width:140px}
-.sect-bar{background:#161b22;color:#8b949e;font-size:11px;padding:3px 8px;border-bottom:1px solid #30363d;display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-.grid2 .tw{margin-bottom:0}
-pre.pool{background:#0d1117;border:1px solid #30363d;padding:6px 8px;font-size:11px;line-height:1.45;color:#8b949e;overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin-bottom:8px}
-.foot{color:#6e7681;font-size:11px}
-@media (max-width:900px){.grid2{grid-template-columns:1fr}.wrap{padding:4px 6px 12px}}
+:root {
+  --bg: #0b0f17;
+  --surface: #121826;
+  --surface-2: #182133;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --text: #f1f5f9;
+  --text-sub: #94a3b8;
+  --text-muted: #64748b;
+  --pos: #22c55e;
+  --pos-bg: rgba(34, 197, 94, 0.14);
+  --neg: #ef4444;
+  --neg-bg: rgba(239, 68, 68, 0.14);
+  --warn: #f59e0b;
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --info: #38bdf8;
+  --info-bg: rgba(56, 189, 248, 0.14);
+  --muted-bg: rgba(148, 163, 184, 0.12);
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.app {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 12px 12px 40px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(11, 15, 23, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  margin: -12px -12px 14px;
+  padding: 10px 12px;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin: 0;
+}
+
+.updated-text {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.countdown-box {
+  text-align: right;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  min-width: 92px;
+}
+
+.countdown-label {
+  font-size: 10px;
+  color: var(--text-sub);
+  display: block;
+}
+
+.countdown-val {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--info);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.pill-pos { background: var(--pos-bg); color: var(--pos); }
+.pill-neg { background: var(--neg-bg); color: var(--neg); }
+.pill-warn { background: var(--warn-bg); color: var(--warn); }
+.pill-info { background: var(--info-bg); color: var(--info); }
+.pill-muted { background: var(--muted-bg); color: var(--text-sub); }
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.section {
+  margin-bottom: 16px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px 2px;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-sub);
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+.section-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metric-main {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  min-width: 0;
+}
+
+.metric-label {
+  font-size: 11px;
+  color: var(--text-sub);
+  margin-bottom: 3px;
+}
+
+.metric-val {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.metric-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.hero-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.mini-stat {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mini-stat-val {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.status-strip {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.strip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.strip-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-sub);
+}
+
+.chip-ok { border-color: rgba(34, 197, 94, 0.35); color: var(--pos); background: rgba(34, 197, 94, 0.08); }
+.chip-ng { border-color: rgba(239, 68, 68, 0.28); color: #f87171; background: rgba(239, 68, 68, 0.07); }
+.chip-warn { border-color: rgba(245, 158, 11, 0.35); color: var(--warn); background: rgba(245, 158, 11, 0.09); }
+
+.c-pos { color: var(--pos); }
+.c-neg { color: var(--neg); }
+.c-warn { color: var(--warn); }
+.c-info { color: var(--info); }
+.c-sub { color: var(--text-sub); }
+.c-muted { color: var(--text-muted); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.row-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.stat-row-left {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-row-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+
+.stat-row-meta {
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+.stat-row-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.stat-pnl {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.stat-rate {
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+.dur-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dur-tile {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+.dur-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.dur-name {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.dur-pnl {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.dur-meta {
+  font-size: 11px;
+  color: var(--text-sub);
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.dur-skip {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.lane-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+}
+
+.lane-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lane-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lane-name {
+  font-weight: 700;
+  font-size: 13.5px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lane-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.lane-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rate-bar-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.rate-bar {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+
+.rate-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.rate-midline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(241, 245, 249, 0.45);
+}
+
+.lane-stats {
+  font-size: 12px;
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.lane-rate-val {
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.lane-count {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.feed-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.feed-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.feed-item:first-child { padding-top: 2px; }
+.feed-item:last-child { border-bottom: none; padding-bottom: 2px; }
+
+.feed-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.feed-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.feed-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.feed-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.feed-detail {
+  font-size: 11.5px;
+  color: var(--text-sub);
+  margin-top: 1px;
+}
+
+.feed-right {
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+details.fold {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+details.fold + details.fold {
+  margin-top: 10px;
+}
+
+details.fold > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-sub);
+  user-select: none;
+}
+
+details.fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.fold > summary::after {
+  content: "開く";
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  padding: 2px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+details.fold[open] > summary {
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+details.fold[open] > summary::after {
+  content: "閉じる";
+}
+
+.fold-summary-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fold-summary-sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fold-body {
+  padding: 12px 14px;
+}
+
+details.inline-more {
+  margin-top: 6px;
+}
+
+details.inline-more > summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 11.5px;
+  color: var(--info);
+  padding: 6px 0 2px;
+  text-align: center;
+  user-select: none;
+}
+
+details.inline-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.retired-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.retired-row:first-child { padding-top: 0; }
+.retired-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.retired-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.retired-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+.retired-note {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.kv-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
+.kv-k {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.kv-v {
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+}
+
+.width-block {
+  margin-top: 10px;
+}
+
+.width-asset-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-sub);
+  margin: 0 0 6px;
+}
+
+.width-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.width-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 11px;
+}
+
+.width-card-top {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.pool-pre {
+  margin: 0;
+  padding: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-sub);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.empty-msg {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 14px 8px;
+}
+
+@media (min-width: 720px) {
+  .app { padding: 16px 20px 48px; }
+  .topbar { margin: -16px -20px 18px; padding: 12px 20px; }
+  .hero-subgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .lane-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .width-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="bar">
-    <div class="bar-l">
-      <span class="title">サキヨミ運用ボード</span>
-      <span class="mut"><span class="dot"></span>スナップショット（自動更新なし）</span>
-      <span class="mut mono">更新 2026-11-29 14:32 JST</span>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-row">
+          <h1 class="brand-title">運用ボード</h1>
+          <span class="pill pill-muted"><span class="dot"></span><span>スナップショット</span></span>
+        </div>
+        <div class="updated-text num">最終更新 2026-11-29 14:38 JST</div>
+      </div>
+      <div class="countdown-box">
+        <span class="countdown-label num">次境界 14:45</span>
+        <div class="countdown-val num">06:48</div>
+      </div>
     </div>
-    <div class="bar-r mono mut"><span>残高 <strong>¥171,900</strong></span><span>損益 <span class="neg">−¥24,100</span></span><span class="mut">53勝74敗 (保有0)</span></div>
-  </div>
-  <div class="tw"><table><thead><tr><th>名前</th><th>状態</th><th>直近の予想・シグナル</th><th class="r">試行</th><th class="r">内訳</th><th class="r">勝率</th><th class="r">損益</th><th class="r">更新</th></tr></thead><tbody><tr class="grp"><td colspan="8">実行部（デモ）　<span class="mono dim">評価60s / 倍率1.95+ / 幅ゲートON</span></td></tr><tr><td>タッチ（計）</td><td><span class="pos">発注中</span></td><td class="mono"><span class="dim">-</span></td><td class="r mono">46</td><td class="r mono">22勝24敗</td><td class="r mono">47.8%</td><td class="r mono"><span class="neg">−¥2,000</span></td><td class="r mono mut">11-29 14:32</td></tr><tr><td class="indent mono">└ タッチ 30S</td><td><span class="pos">発注中</span></td><td class="mono mut">閾値0.04% / 幅除外0</td><td class="r mono">13</td><td class="r mono">4勝9敗</td><td class="r mono">30.8%</td><td class="r mono"><span class="neg">−¥5,000</span></td><td class="r mono dim">-</td></tr><tr><td class="indent mono">└ タッチ 1M</td><td><span class="pos">発注中</span></td><td class="mono mut">閾値0.028% / 幅除外2</td><td class="r mono">11</td><td class="r mono">4勝7敗</td><td class="r mono">36.4%</td><td class="r mono"><span class="neg">−¥3,000</span></td><td class="r mono dim">-</td></tr><tr><td class="indent mono">└ タッチ 3M</td><td><span class="pos">発注中</span></td><td class="mono mut">閾値0.052% / 幅除外2</td><td class="r mono">11</td><td class="r mono">6勝5敗</td><td class="r mono">54.5%</td><td class="r mono"><span class="pos">+¥1,000</span></td><td class="r mono dim">-</td></tr><tr><td class="indent mono">└ タッチ 5M</td><td><span class="pos">発注中</span></td><td class="mono mut">閾値0.065% / 幅除外2</td><td class="r mono">11</td><td class="r mono">8勝3敗</td><td class="r mono">72.7%</td><td class="r mono"><span class="pos">+¥5,000</span></td><td class="r mono dim">-</td></tr><tr><td>セル</td><td><span class="mut">発注OFF</span></td><td class="mono"><span class="dim">計算のみ</span></td><td class="r mono">75</td><td class="r mono">28勝47敗</td><td class="r mono">37.3%</td><td class="r mono"><span class="neg">−¥21,800</span></td><td class="r mono mut">11-29 14:32</td></tr><tr><td>局面逆張り</td><td><span class="mut">発注OFF</span></td><td class="mono"><span class="dim">計算のみ</span></td><td class="r mono">6</td><td class="r mono">3勝3敗</td><td class="r mono">50.0%</td><td class="r mono"><span class="neg">−¥300</span></td><td class="r mono mut">11-29 14:32</td></tr><tr class="grp"><td colspan="8">紙上レーン（稼働中 9）</td></tr><tr><td>BTC 15分（生読み）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="neg">DOWN</span> <span class="mut">@59,411.78</span></td><td class="r mono">506</td><td class="r mono">246勝 / 見送83</td><td class="r mono">48.6%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 14:27</td></tr><tr><td>BTC 15分（セル）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="warn">STAY</span> <span class="mut">@59,405.00</span></td><td class="r mono">12</td><td class="r mono">5勝 / 見送83</td><td class="r mono">41.7%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 14:27</td></tr><tr><td>ETH 15分（セル）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="warn">STAY</span> <span class="mut">@1,645.59</span></td><td class="r mono">10</td><td class="r mono">7勝 / 見送85</td><td class="r mono">70.0%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 14:27</td></tr><tr><td>SOL 15分（セル）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="warn">STAY</span> <span class="mut">@70.51</span></td><td class="r mono">8</td><td class="r mono">3勝 / 見送87</td><td class="r mono">37.5%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 14:27</td></tr><tr><td>BTC 15分（局面逆張り）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="warn">STAY</span> <span class="mut">@59,405.00</span></td><td class="r mono">60</td><td class="r mono">24勝 / 見送33</td><td class="r mono">40.0%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 14:27</td></tr><tr><td>BTC 5分（セル）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="warn">STAY</span> <span class="mut">@59,361.91</span></td><td class="r mono">40</td><td class="r mono">16勝 / 見送209</td><td class="r mono">40.0%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 14:32</td></tr><tr><td>BTC 5分（局面逆張り）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="warn">STAY</span> <span class="mut">@59,361.91</span></td><td class="r mono">143</td><td class="r mono">77勝 / 見送106</td><td class="r mono">53.8%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 14:32</td></tr><tr><td>BTC 30分（生読み）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="neg">DOWN</span> <span class="mut">@59,405.00</span></td><td class="r mono">151</td><td class="r mono">72勝 / 見送22</td><td class="r mono">47.7%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 14:27</td></tr><tr><td>BTC 60分（生読み）</td><td><span class="pos">稼働中</span></td><td class="mono"><span class="neg">DOWN</span> <span class="mut">@59,272.89</span></td><td class="r mono">73</td><td class="r mono">28勝 / 見送13</td><td class="r mono">38.4%</td><td class="r mono dim">-</td><td class="r mono mut">11-29 13:57</td></tr><tr class="grp"><td colspan="8">終了レーン（1）</td></tr><tr class="ret"><td>BTC 15分（適応）</td><td>終了</td><td class="wrap-cell">2026-11-29 終了（宣言001 殺し条件で廃止）</td><td class="r mono">111</td><td class="r mono">55勝 / 見送27</td><td class="r mono">49.5%</td><td class="r mono">-</td><td class="r mono">11-29 08:42</td></tr></tbody></table></div><div class="tw"><div class="sect-bar"><span>バリア幅</span><span class="mono">-</span></div><table><thead><tr><th>銘柄</th><th class="r mono">30S</th><th class="r mono">1M</th><th class="r mono">3M</th><th class="r mono">5M</th></tr></thead><tbody><tr><td class="mut">閾値</td><td class="r mono mut">0.0400%</td><td class="r mono mut">0.0280%</td><td class="r mono mut">0.0520%</td><td class="r mono mut">0.0650%</td></tr><tr><td colspan="5" class="dim">バリア幅データなし</td></tr></tbody></table></div><div class="grid2"><div class="tw"><div class="sect-bar"><span>直近の実行記録</span><span class="mono">16件</span></div><table><thead><tr><th>時刻</th><th>銘柄</th><th>期間</th><th>種別</th><th>内容</th></tr></thead><tbody><tr><td class="mono mut">11-29 13:07:39</td><td class="mono">XBTUSD</td><td class="mono mut">5M</td><td class="pos">勝ち</td><td class="wrap-cell">決済 +¥1,000（タッチ達成）</td></tr><tr><td class="mono mut">11-29 13:07:37</td><td class="mono">XBTUSD</td><td class="mono mut">3M</td><td class="neg">負け</td><td class="wrap-cell">決済 −¥1,000（未達）</td></tr><tr><td class="mono mut">11-29 13:07:37</td><td class="mono">XBTUSD</td><td class="mono mut">1M</td><td class="neg">負け</td><td class="wrap-cell">決済 −¥1,000（未達）</td></tr><tr><td class="mono mut">11-29 13:07:34</td><td class="mono">XBTUSD</td><td class="mono mut">30S</td><td class="neg">負け</td><td class="wrap-cell">決済 −¥1,000（未達）</td></tr><tr><td class="mono mut">11-29 13:07:00</td><td class="mono">ETHUSD</td><td class="mono mut">5M</td><td class="pos">勝ち</td><td class="wrap-cell">決済 +¥1,000（タッチ達成）</td></tr><tr><td class="mono mut">11-29 13:06:58</td><td class="mono">ETHUSD</td><td class="mono mut">3M</td><td class="neg">負け</td><td class="wrap-cell">決済 −¥1,000（未達）</td></tr><tr><td class="mono mut">11-29 13:06:56</td><td class="mono">ETHUSD</td><td class="mono mut">1M</td><td class="neg">負け</td><td class="wrap-cell">決済 −¥1,000（未達）</td></tr><tr><td class="mono mut">11-29 13:06:55</td><td class="mono">ETHUSD</td><td class="mono mut">30S</td><td class="neg">負け</td><td class="wrap-cell">決済 −¥1,000（未達）</td></tr><tr><td class="mono mut">11-29 13:06:21</td><td class="mono">XBTUSD</td><td class="mono mut">-</td><td class="mut">見送り</td><td class="wrap-cell">セル継続中のため見送り</td></tr><tr><td class="mono mut">11-29 13:05:26</td><td class="mono">ETHUSD</td><td class="mono mut">-</td><td class="mut">見送り</td><td class="wrap-cell">セル継続中のため見送り</td></tr><tr><td class="mono mut">11-29 13:05:26</td><td class="mono">XBTUSD</td><td class="mono mut">-</td><td class="mut">見送り</td><td class="wrap-cell">セル継続中のため見送り</td></tr><tr><td class="mono mut">11-29 13:02:08</td><td class="mono">XBTUSD</td><td class="mono mut">5M</td><td class="info">発注</td><td class="wrap-cell">発注 TOUCH HIGH ¥1,000 約定 59253</td></tr><tr><td class="mono mut">11-29 13:02:07</td><td class="mono">XBTUSD</td><td class="mono mut">3M</td><td class="info">発注</td><td class="wrap-cell">発注 TOUCH HIGH ¥1,000 約定 59252</td></tr><tr><td class="mono mut">11-29 13:02:05</td><td class="mono">XBTUSD</td><td class="mono mut">1M</td><td class="info">発注</td><td class="wrap-cell">発注 TOUCH HIGH ¥1,000 約定 59242</td></tr><tr><td class="mono mut">11-29 13:02:03</td><td class="mono">XBTUSD</td><td class="mono mut">30S</td><td class="info">発注</td><td class="wrap-cell">発注 TOUCH HIGH ¥1,000 約定 59239</td></tr><tr><td class="mono mut">11-29 13:02:01</td><td class="mono">XBTUSD</td><td class="mono mut">-</td><td class="dim">幅更新</td><td class="wrap-cell">発火計測 30秒 0.0186%（可）／1分 0.0236%（可）／3分 0.0388%（可）／5分 0.0439%（可）</td></tr></tbody></table></div><div class="tw"><div class="sect-bar"><span>直近の予想結果</span><span class="mono">12件</span></div><table><thead><tr><th>時刻</th><th>レーン</th><th>予想</th><th class="r">価格</th><th>結果</th><th>判定</th></tr></thead><tbody><tr><td class="mono mut">11-29 14:12:21</td><td>BTC 15分（生読み）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,352.81</td><td class="mono"><span class="pos">UP</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 13:57:29</td><td>BTC 5分（局面逆張り）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,270.09</td><td class="mono"><span class="pos">UP</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 13:57:26</td><td>BTC 15分（局面逆張り）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,270.08</td><td class="mono"><span class="pos">UP</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 13:57:21</td><td>BTC 15分（生読み）</td><td class="mono"><span class="neg">DOWN</span></td><td class="r mono">59,270.08</td><td class="mono"><span class="pos">UP</span></td><td><span class="neg">外れ</span></td></tr><tr><td class="mono mut">11-29 13:57:21</td><td>BTC 30分（生読み）</td><td class="mono"><span class="neg">DOWN</span></td><td class="r mono">59,270.08</td><td class="mono"><span class="pos">UP</span></td><td><span class="neg">外れ</span></td></tr><tr><td class="mono mut">11-29 13:52:25</td><td>BTC 5分（局面逆張り）</td><td class="mono"><span class="neg">DOWN</span></td><td class="r mono">59,278.06</td><td class="mono"><span class="neg">DOWN</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 13:47:31</td><td>BTC 5分（局面逆張り）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,267.09</td><td class="mono"><span class="pos">UP</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 13:43:17</td><td>BTC 5分（局面逆張り）</td><td class="mono"><span class="neg">DOWN</span></td><td class="r mono">59,231.60</td><td class="mono"><span class="pos">UP</span></td><td><span class="neg">外れ</span></td></tr><tr><td class="mono mut">11-29 13:42:33</td><td>BTC 15分（局面逆張り）</td><td class="mono"><span class="neg">DOWN</span></td><td class="r mono">59,231.60</td><td class="mono"><span class="pos">UP</span></td><td><span class="neg">外れ</span></td></tr><tr><td class="mono mut">11-29 13:42:27</td><td>BTC 15分（生読み）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,231.60</td><td class="mono"><span class="pos">UP</span></td><td><span class="pos">的中</span></td></tr><tr><td class="mono mut">11-29 13:37:37</td><td>BTC 5分（局面逆張り）</td><td class="mono"><span class="pos">UP</span></td><td class="r mono">59,247.82</td><td class="mono"><span class="neg">DOWN</span></td><td><span class="neg">外れ</span></td></tr><tr><td class="mono mut">11-29 13:32:27</td><td>BTC 5分（局面逆張り）</td><td class="mono"><span class="neg">DOWN</span></td><td class="r mono">59,242.43</td><td class="mono"><span class="pos">UP</span></td><td><span class="neg">外れ</span></td></tr></tbody></table></div></div><pre class="pool mono"># 共通プール（宣言003）
+  </header>
+
+  <main>
+    <section class="section">  <div class="card">    <div class="hero-grid">      <div class="metric-main">        <div class="metric-label">口座残高</div>        <div class="metric-val num">¥171,900</div>        <div class="metric-sub num">総注文 127回</div>      </div>      <div class="metric-main">        <div class="metric-label">累計損益</div>        <div class="metric-val num c-neg">-¥24,100</div>        <div class="metric-sub num">53勝 74敗（勝率 41.7%）</div>      </div>    </div>    <div class="hero-subgrid">      <div class="mini-stat">        <span class="metric-label">保有中</span>        <span class="mini-stat-val num c-sub">0件</span>      </div>      <div class="mini-stat">        <span class="metric-label">勝率</span>        <span class="mini-stat-val num c-sub">41.7%</span>      </div>      <div class="mini-stat">        <span class="metric-label">シグナル</span>        <div class="chip-list"><span class="c-muted">なし</span></div>      </div>    </div>      </div></section><section class="section">  <div class="grid-2">    <div class="card">      <div class="section-head">        <h2 class="section-title">ルール別成績</h2>        <span class="section-sub">実行部</span>      </div>      <div class="row-list"><div class="stat-row">  <div class="stat-row-left">    <div class="stat-row-title"><span>セル</span></div>    <div class="stat-row-meta num">75回（28勝 47敗）</div>  </div>  <div class="stat-row-right">    <div class="stat-pnl num c-neg">-¥21,800</div>    <div class="stat-rate num">勝率 37.3%</div>  </div></div><div class="stat-row">  <div class="stat-row-left">    <div class="stat-row-title"><span>相場判定</span></div>    <div class="stat-row-meta num">6回（3勝 3敗）</div>  </div>  <div class="stat-row-right">    <div class="stat-pnl num c-neg">-¥300</div>    <div class="stat-rate num">勝率 50.0%</div>  </div></div><div class="stat-row">  <div class="stat-row-left">    <div class="stat-row-title"><span>タッチ</span><span class="pill pill-info">稼働中</span></div>    <div class="stat-row-meta num">46回（22勝 24敗）</div>  </div>  <div class="stat-row-right">    <div class="stat-pnl num c-neg">-¥2,000</div>    <div class="stat-rate num">勝率 47.8%</div>  </div></div></div>    </div>    <div class="card">      <div class="section-head">        <h2 class="section-title">タッチ期間別</h2>        <span class="section-sub">30秒〜5分</span>      </div>      <div class="dur-grid"><div class="dur-tile">  <div class="dur-head">    <span class="dur-name num">30S</span>    <span class="dur-pnl num c-neg">-¥5,000</span>  </div>  <div class="dur-meta num">    <span>勝率 30.8%</span>    <span>4勝9敗</span>  </div>  </div><div class="dur-tile">  <div class="dur-head">    <span class="dur-name num">1M</span>    <span class="dur-pnl num c-neg">-¥3,000</span>  </div>  <div class="dur-meta num">    <span>勝率 36.4%</span>    <span>4勝7敗</span>  </div>  <div class="dur-skip num">幅見送り 2回</div></div><div class="dur-tile">  <div class="dur-head">    <span class="dur-name num">3M</span>    <span class="dur-pnl num c-pos">+¥1,000</span>  </div>  <div class="dur-meta num">    <span>勝率 54.5%</span>    <span>6勝5敗</span>  </div>  <div class="dur-skip num">幅見送り 2回</div></div><div class="dur-tile">  <div class="dur-head">    <span class="dur-name num">5M</span>    <span class="dur-pnl num c-pos">+¥5,000</span>  </div>  <div class="dur-meta num">    <span>勝率 72.7%</span>    <span>8勝3敗</span>  </div>  <div class="dur-skip num">幅見送り 2回</div></div></div>    </div>  </div></section><section class="section">  <div class="section-head">    <h2 class="section-title">稼働中レーン（予想と的中率）</h2>    <span class="section-sub num">9本 / 中央線50%</span>  </div>  <div class="lane-grid"><div class="lane-card">  <div class="lane-top">    <div class="lane-name">BTC 15分（生読み）</div>    <div class="lane-badges"><span class="pill pill-neg">▼ 下降</span></div>  </div>  <div class="lane-bottom">    <div class="rate-bar-wrap">      <div class="rate-bar">        <div class="rate-fill" style="width:48.6%;background:var(--info);"></div>        <div class="rate-midline"></div>      </div>    </div>    <div class="lane-stats num">      <span class="lane-rate-val c-neg">48.6%</span>      <span class="lane-count">246/506</span>    </div>  </div></div><div class="lane-card">  <div class="lane-top">    <div class="lane-name">BTC 15分（セル）</div>    <div class="lane-badges"><span class="pill pill-warn">− 見送り</span></div>  </div>  <div class="lane-bottom">    <div class="rate-bar-wrap">      <div class="rate-bar">        <div class="rate-fill" style="width:41.7%;background:var(--neg);"></div>        <div class="rate-midline"></div>      </div>    </div>    <div class="lane-stats num">      <span class="lane-rate-val c-neg">41.7%</span>      <span class="lane-count">5/12</span>    </div>  </div></div><div class="lane-card">  <div class="lane-top">    <div class="lane-name">ETH 15分（セル）</div>    <div class="lane-badges"><span class="pill pill-warn">− 見送り</span></div>  </div>  <div class="lane-bottom">    <div class="rate-bar-wrap">      <div class="rate-bar">        <div class="rate-fill" style="width:70.0%;background:var(--pos);"></div>        <div class="rate-midline"></div>      </div>    </div>    <div class="lane-stats num">      <span class="lane-rate-val c-pos">70.0%</span>      <span class="lane-count">7/10</span>    </div>  </div></div><div class="lane-card">  <div class="lane-top">    <div class="lane-name">SOL 15分（セル）</div>    <div class="lane-badges"><span class="pill pill-warn">− 見送り</span></div>  </div>  <div class="lane-bottom">    <div class="rate-bar-wrap">      <div class="rate-bar">        <div class="rate-fill" style="width:37.5%;background:var(--neg);"></div>        <div class="rate-midline"></div>      </div>    </div>    <div class="lane-stats num">      <span class="lane-rate-val c-neg">37.5%</span>      <span class="lane-count">3/8</span>    </div>  </div></div><div class="lane-card">  <div class="lane-top">    <div class="lane-name">BTC 15分（局面逆張り）</div>    <div class="lane-badges"><span class="pill pill-warn">− 見送り</span></div>  </div>  <div class="lane-bottom">    <div class="rate-bar-wrap">      <div class="rate-bar">        <div class="rate-fill" style="width:40.0%;background:var(--neg);"></div>        <div class="rate-midline"></div>      </div>    </div>    <div class="lane-stats num">      <span class="lane-rate-val c-neg">40.0%</span>      <span class="lane-count">24/60</span>    </div>  </div></div><div class="lane-card">  <div class="lane-top">    <div class="lane-name">BTC 5分（セル）</div>    <div class="lane-badges"><span class="pill pill-warn">− 見送り</span></div>  </div>  <div class="lane-bottom">    <div class="rate-bar-wrap">      <div class="rate-bar">        <div class="rate-fill" style="width:40.0%;background:var(--neg);"></div>        <div class="rate-midline"></div>      </div>    </div>    <div class="lane-stats num">      <span class="lane-rate-val c-neg">40.0%</span>      <span class="lane-count">16/40</span>    </div>  </div></div><div class="lane-card">  <div class="lane-top">    <div class="lane-name">BTC 5分（局面逆張り）</div>    <div class="lane-badges"><span class="pill pill-warn">− 見送り</span></div>  </div>  <div class="lane-bottom">    <div class="rate-bar-wrap">      <div class="rate-bar">        <div class="rate-fill" style="width:53.8%;background:var(--pos);"></div>        <div class="rate-midline"></div>      </div>    </div>    <div class="lane-stats num">      <span class="lane-rate-val c-pos">53.8%</span>      <span class="lane-count">77/143</span>    </div>  </div></div><div class="lane-card">  <div class="lane-top">    <div class="lane-name">BTC 30分（生読み）</div>    <div class="lane-badges"><span class="pill pill-neg">▼ 下降</span></div>  </div>  <div class="lane-bottom">    <div class="rate-bar-wrap">      <div class="rate-bar">        <div class="rate-fill" style="width:47.7%;background:var(--neg);"></div>        <div class="rate-midline"></div>      </div>    </div>    <div class="lane-stats num">      <span class="lane-rate-val c-neg">47.7%</span>      <span class="lane-count">72/151</span>    </div>  </div></div><div class="lane-card">  <div class="lane-top">    <div class="lane-name">BTC 60分（生読み）</div>    <div class="lane-badges"><span class="pill pill-neg">▼ 下降</span></div>  </div>  <div class="lane-bottom">    <div class="rate-bar-wrap">      <div class="rate-bar">        <div class="rate-fill" style="width:38.4%;background:var(--neg);"></div>        <div class="rate-midline"></div>      </div>    </div>    <div class="lane-stats num">      <span class="lane-rate-val c-neg">38.4%</span>      <span class="lane-count">28/73</span>    </div>  </div></div></div></section><section class="section">  <div class="grid-2">    <div class="card">      <div class="section-head">        <h2 class="section-title">直近の取引・活動</h2>        <span class="section-sub num">16件</span>      </div>      <div class="feed-list"><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:07</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 5M</span></div>      <div class="feed-detail">決済 +¥1,000（タッチ達成）</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-pos">的中</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:07</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 3M</span></div>      <div class="feed-detail">決済 −¥1,000（未達）</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-neg">外れ</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:07</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 1M</span></div>      <div class="feed-detail">決済 −¥1,000（未達）</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-neg">外れ</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:07</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 30S</span></div>      <div class="feed-detail">決済 −¥1,000（未達）</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-neg">外れ</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:07</span>    <div class="feed-body">      <div class="feed-title"><span>ETH 5M</span></div>      <div class="feed-detail">決済 +¥1,000（タッチ達成）</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-pos">的中</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:06</span>    <div class="feed-body">      <div class="feed-title"><span>ETH 3M</span></div>      <div class="feed-detail">決済 −¥1,000（未達）</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-neg">外れ</span></div></div></div><details class="inline-more"><summary>さらに10件を見る</summary><div class="feed-list"><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:06</span>    <div class="feed-body">      <div class="feed-title"><span>ETH 1M</span></div>      <div class="feed-detail">決済 −¥1,000（未達）</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-neg">外れ</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:06</span>    <div class="feed-body">      <div class="feed-title"><span>ETH 30S</span></div>      <div class="feed-detail">決済 −¥1,000（未達）</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-neg">外れ</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:06</span>    <div class="feed-body">      <div class="feed-title"><span>BTC</span></div>      <div class="feed-detail">セル継続中のため見送り</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-muted">touch_skip</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:05</span>    <div class="feed-body">      <div class="feed-title"><span>ETH</span></div>      <div class="feed-detail">セル継続中のため見送り</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-muted">touch_skip</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:05</span>    <div class="feed-body">      <div class="feed-title"><span>BTC</span></div>      <div class="feed-detail">セル継続中のため見送り</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-muted">touch_skip</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:02</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 5M</span></div>      <div class="feed-detail">発注 TOUCH HIGH ¥1,000 約定 59253</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-info">注文</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:02</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 3M</span></div>      <div class="feed-detail">発注 TOUCH HIGH ¥1,000 約定 59252</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-info">注文</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:02</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 1M</span></div>      <div class="feed-detail">発注 TOUCH HIGH ¥1,000 約定 59242</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-info">注文</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:02</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 30S</span></div>      <div class="feed-detail">発注 TOUCH HIGH ¥1,000 約定 59239</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-info">注文</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:02</span>    <div class="feed-body">      <div class="feed-title"><span>BTC</span></div>      <div class="feed-detail">発火計測 30秒 0.0186%（可）／1分 0.0236%（可）／3分 0.0388%（可）／5分 0.0439%（可）</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-muted">widths</span></div></div></div></details>    </div>    <div class="card">      <div class="section-head">        <h2 class="section-title">直近の予想結果</h2>        <span class="section-sub num">12件</span>      </div>      <div class="feed-list"><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">14:12</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 15分（生読み）</span></div>      <div class="feed-detail">予想 <span class="c-pos">▲上昇</span> / 結果: 上昇</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-pos">的中</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:57</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 5分（局面逆張り）</span></div>      <div class="feed-detail">予想 <span class="c-pos">▲上昇</span> / 結果: 上昇</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-pos">的中</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:57</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 15分（局面逆張り）</span></div>      <div class="feed-detail">予想 <span class="c-pos">▲上昇</span> / 結果: 上昇</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-pos">的中</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:57</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 15分（生読み）</span></div>      <div class="feed-detail">予想 <span class="c-neg">▼下降</span> / 結果: 上昇</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-neg">外れ</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:57</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 30分（生読み）</span></div>      <div class="feed-detail">予想 <span class="c-neg">▼下降</span> / 結果: 上昇</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-neg">外れ</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:52</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 5分（局面逆張り）</span></div>      <div class="feed-detail">予想 <span class="c-neg">▼下降</span> / 結果: 下降</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-pos">的中</span></div></div></div><details class="inline-more"><summary>さらに6件を見る</summary><div class="feed-list"><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:47</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 5分（局面逆張り）</span></div>      <div class="feed-detail">予想 <span class="c-pos">▲上昇</span> / 結果: 上昇</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-pos">的中</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:43</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 5分（局面逆張り）</span></div>      <div class="feed-detail">予想 <span class="c-neg">▼下降</span> / 結果: 上昇</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-neg">外れ</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:42</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 15分（局面逆張り）</span></div>      <div class="feed-detail">予想 <span class="c-neg">▼下降</span> / 結果: 上昇</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-neg">外れ</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:42</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 15分（生読み）</span></div>      <div class="feed-detail">予想 <span class="c-pos">▲上昇</span> / 結果: 上昇</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-pos">的中</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:37</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 5分（局面逆張り）</span></div>      <div class="feed-detail">予想 <span class="c-pos">▲上昇</span> / 結果: 下降</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-neg">外れ</span></div></div><div class="feed-item">  <div class="feed-main">    <span class="feed-time num">13:32</span>    <div class="feed-body">      <div class="feed-title"><span>BTC 5分（局面逆張り）</span></div>      <div class="feed-detail">予想 <span class="c-neg">▼下降</span> / 結果: 上昇</div>    </div>  </div>  <div class="feed-right"><span class="pill pill-neg">外れ</span></div></div></div></details>    </div>  </div></section><section class="section"><details class="fold">  <summary>    <div class="fold-summary-main">      <span>終了したレーン（1件）</span>      <span class="fold-summary-sub">稼働中レーンとは分離して保管</span>    </div>  </summary>  <div class="fold-body"><div class="retired-row">  <div class="retired-head">    <span class="retired-name">BTC 15分（適応）</span>    <span class="lane-count num">的中率 49.5%（55/111）</span>  </div>  <div class="retired-note">2026-11-29 終了（宣言001 殺し条件で廃止）</div></div></div></details><details class="fold">  <summary>    <div class="fold-summary-main">      <span>運用設定・バリア幅の詳細</span>      <span class="fold-summary-sub">賭け金・ゲート方式・期間別の実測値</span>    </div>  </summary>  <div class="fold-body"><div class="kv-grid">  <div class="kv-item"><div class="kv-k">稼働ルール</div><div class="kv-v">タッチ</div></div>  <div class="kv-item"><div class="kv-k">1回賭け金</div><div class="kv-v num">¥0</div></div>  <div class="kv-item"><div class="kv-k">ペイアウト下限</div><div class="kv-v num">1.95倍</div></div>  <div class="kv-item"><div class="kv-k">幅ゲート</div><div class="kv-v">有効</div></div>  <div class="kv-item"><div class="kv-k">評価間隔 / 冷却</div><div class="kv-v num">60秒 / 0秒</div></div>  <div class="kv-item"><div class="kv-k">対象期間</div><div class="kv-v num">30S, 1M, 3M, 5M</div></div></div></div></details><details class="fold">  <summary>    <div class="fold-summary-main">      <span>共通プール台帳</span>      <span class="fold-summary-sub">共通プール（宣言003）（全7行）</span>    </div>  </summary>  <div class="fold-body"><pre class="pool-pre"># 共通プール（宣言003）
 
 - btc15c: ベット 12 件（未採点 0）的中 5 件 41.7%／STAY 83 件
 - eth15c: ベット 10 件（未採点 0）的中 7 件 70.0%／STAY 85 件
 - sol15c: ベット 8 件（未採点 0）的中 3 件 37.5%／STAY 87 件
 - **プール合算: ベット 30 件 的中 15 件 50.0%／損益 +0（フラット100・1:1仮定）／STAY 合計 255 件**
-- 確認時点: プール採点済み100件（現在 30 件）。殺し条件: 確認時点でプールUP率が53%を下回れば廃止（事前登録の条件どおり執行）。</pre>
-  <div class="foot">theoption デモ口座での運用記録です。投資助言ではありません。</div>
+- 確認時点: プール採点済み100件（現在 30 件）。殺し条件: 確認時点でプールUP率が53%を下回れば廃止（事前登録の条件どおり執行）。
+</pre></div></details></section>
+  </main>
 </div>
 </body>
 </html>
